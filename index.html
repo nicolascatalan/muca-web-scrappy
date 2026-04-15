@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>MUCA Propiedades — Gestión Jurídica Inmobiliaria</title>
+  <meta name="description" content="MUCA Propiedades — Estudio jurídico especializado en gestión inmobiliaria. Corretaje de propiedades y asesoría legal integral en Santiago, Chile." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Supabase CDN Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- No external icon CDN needed - using inline SVGs -->
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#top" class="nav-logo">
+        <img src="https://muca.cl/7b1ebc998d7d2afca4ee.svg" alt="MUCA Logo" class="logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top" class="nav-link active">Inicio</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#valores" class="nav-link">Valores</a></li>
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#testimonios" class="nav-link">Testimonios</a></li>
+        <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+        <li><a href="#contacto" class="nav-link nav-cta">Contáctanos</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <header class="hero" id="top">
+    <div class="hero-bg">
+      <img src="https://muca.cl/bf25b0bd441f70aba5b2.jpg" alt="MUCA Meeting" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content reveal">
+      <div class="hero-badge">Estudio Jurídico Inmobiliario</div>
+      <h1 class="hero-title">
+        MUCA <span class="gold-text">Propiedades</span>
+      </h1>
+      <p class="hero-subtitle">Gestión Jurídica Inmobiliaria</p>
+      <p class="hero-desc">
+        Brindamos un servicio integral que combina el corretaje de propiedades con una asesoría jurídica experta, asegurando transacciones seguras y transparentes.
+      </p>
+      <div class="hero-buttons">
+        <a href="#catalogo" class="btn btn-primary">Ver Catálogo de Propiedades</a>
+        <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ NOSOTROS ═══════════════════ -->
+  <section class="section section-about" id="nosotros">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Conócenos</span>
+        <h2 class="section-title">Sobre <span class="gold-text">Nosotros</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image-stack reveal">
+          <div class="about-img-main">
+            <img src="https://muca.cl/476f677664b80622399a.webp" alt="Equipo MUCA" />
+          </div>
+          <div class="about-img-accent"></div>
+          <div class="about-stats-card glass-card">
+            <div class="stat-number">+500</div>
+            <div class="stat-label">Clientes satisfechos</div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <h3 class="about-heading">Un equipo de profesionales a tu servicio</h3>
+          <p>
+            En <strong>MUCA Propiedades</strong>, nos especializamos en ofrecer un servicio integral que combina el corretaje de propiedades con una asesoría jurídica experta. Nuestro equipo multidisciplinario trabaja para garantizar que cada transacción inmobiliaria sea segura, transparente y exitosa.
+          </p>
+          <p>
+            Contamos con abogados especializados en derecho inmobiliario y corredores de propiedades certificados, lo que nos permite abordar cada operación desde una perspectiva legal y comercial completa.
+          </p>
+
+          <div class="about-team-label">Nuestro Equipo</div>
+        </div>
+      </div>
+
+      <!-- Team full-width row -->
+      <div class="about-team-row">
+        <div class="team-card-lg glass-card reveal">
+          <div class="team-card-lg-photo">
+            <img src="https://muca.cl/b6ccdf456ac68da7584a.webp" alt="Gestión Inmobiliaria MUCA" />
+          </div>
+          <div class="team-card-lg-body">
+            <div class="team-card-tag">Corretaje</div>
+            <h4>Gestión Inmobiliaria</h4>
+            <p>Especialista en corretaje de propiedades y asesoría comercial integral. Acompañamos a compradores y vendedores en cada etapa de la transacción con dedicación y transparencia.</p>
+          </div>
+        </div>
+        <div class="team-card-lg team-stat-card glass-card reveal">
+          <div class="team-stat-inner">
+            <div class="team-stat-item">
+              <div class="stat-number">+500</div>
+              <div class="stat-label-lg">Clientes satisfechos</div>
+            </div>
+            <div class="team-stat-divider"></div>
+            <div class="team-stat-item">
+              <div class="stat-number">100<span style="font-size:2rem">%</span></div>
+              <div class="stat-label-lg">Compromiso legal</div>
+            </div>
+            <div class="team-stat-divider"></div>
+            <div class="team-stat-item">
+              <div class="stat-number">+10</div>
+              <div class="stat-label-lg">Años de experiencia</div>
+            </div>
+          </div>
+        </div>
+        <div class="team-card-lg glass-card reveal">
+          <div class="team-card-lg-photo">
+            <img src="https://muca.cl/7632ff800ad505402503.webp" alt="Gestión Jurídica MUCA" />
+          </div>
+          <div class="team-card-lg-body">
+            <div class="team-card-tag">Jurídico</div>
+            <h4>Gestión Jurídica</h4>
+            <p>Abogada especializada en derecho inmobiliario. Gestiona escrituras, estudios de títulos, posesiones efectivas y todo el respaldo legal que cada operación requiere.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ VALORES ═══════════════════ -->
+  <section class="section section-values" id="valores">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Lo que nos define</span>
+        <h2 class="section-title">Nuestros <span class="gold-text">Valores</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Compromiso</h3>
+          <p>Nos dedicamos con pasión y responsabilidad a cada cliente, asegurando que sus necesidades sean nuestra prioridad en cada etapa del proceso.</p>
+          <div class="value-number">01</div>
+        </div>
+
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 4-1 6-2 2 1 4 2 6 2h2"/></svg>
+          </div>
+          <h3>Integridad</h3>
+          <p>Actuamos con honestidad y transparencia en todas nuestras operaciones, construyendo relaciones de confianza duraderas con nuestros clientes.</p>
+          <div class="value-number">02</div>
+        </div>
+
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Empatía</h3>
+          <p>Entendemos que cada operación inmobiliaria es única. Nos ponemos en el lugar de nuestros clientes para ofrecer soluciones personalizadas.</p>
+          <div class="value-number">03</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ SERVICIOS ═══════════════════ -->
+  <section class="section section-services" id="servicios">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">¿Qué hacemos?</span>
+        <h2 class="section-title">Nuestros <span class="gold-text">Servicios</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="services-panel reveal">
+        <div class="services-tabs">
+          <button class="tab-btn active" data-tab="corretaje">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+            <span>Corretaje de Propiedades</span>
+          </button>
+          <button class="tab-btn" data-tab="juridica">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+            <span>Gestión Jurídica Inmobiliaria</span>
+          </button>
+        </div>
+
+        <div class="tab-content active" id="tab-corretaje">
+          <div class="service-content-grid">
+            <div class="service-text">
+              <h3>Corretaje de <span class="gold-text">Propiedades</span></h3>
+              <p>Nuestro servicio de corretaje abarca todo el proceso de compra, venta y arriendo de propiedades, brindando asesoría personalizada en cada etapa.</p>
+              <ul class="service-list">
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Compra y Venta:</strong> Gestión integral del proceso de adquisición o comercialización de propiedades.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Arriendo:</strong> Administración y gestión de contratos de arriendo.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Gestión Comercial:</strong> Estrategias de marketing y difusión de propiedades.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Evaluación:</strong> Tasación profesional y análisis de mercado.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="service-visual">
+              <div class="service-card-stack">
+                <div class="svc-card glass-card">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <span>Compra &amp; Venta</span>
+                </div>
+                <div class="svc-card glass-card">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                  <span>Arriendo</span>
+                </div>
+                <div class="svc-card glass-card">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                  <span>Marketing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-juridica">
+          <div class="service-content-grid">
+            <div class="service-text">
+              <h3>Gestión Jurídica <span class="gold-text">Inmobiliaria</span></h3>
+              <p>Brindamos asesoría legal especializada en todas las áreas del derecho inmobiliario, asegurando la seguridad jurídica de cada operación.</p>
+              <ul class="service-list">
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Estudio de Títulos:</strong> Análisis exhaustivo de la documentación legal de la propiedad.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Posesión Efectiva:</strong> Gestión completa del trámite de herencia.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Redacción de Escrituras:</strong> Elaboración de contratos y escrituras públicas.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Carpeta Bancaria:</strong> Preparación de documentación para créditos hipotecarios.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Regularización:</strong> Regularización de propiedades y saneamiento de títulos.</span>
+                </li>
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span><strong>Tributación:</strong> Asesoría en materias tributarias inmobiliarias.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="service-visual">
+              <div class="service-card-stack">
+                <div class="svc-card glass-card">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                  <span>Estudio de Títulos</span>
+                </div>
+                <div class="svc-card glass-card">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+                  <span>Escrituras</span>
+                </div>
+                <div class="svc-card glass-card">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  <span>Carpeta Bancaria</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CATÁLOGO ═══════════════════ -->
+  <section class="section section-catalog" id="catalogo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Propiedades disponibles</span>
+        <h2 class="section-title">Catálogo de <span class="gold-text">Propiedades</span></h2>
+        <div class="section-line"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="catalog-filters reveal">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="departamento">Departamentos</button>
+        <button class="filter-btn" data-filter="casa">Casas</button>
+        <button class="filter-btn" data-filter="parcela">Terrenos</button>
+        <button class="filter-btn" data-filter="vendida">Vendidas</button>
+      </div>
+
+      <!-- Property Grid -->
+      <div class="catalog-grid" id="catalogGrid">
+
+      </div><!-- /.catalog-grid -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TESTIMONIOS ═══════════════════ -->
+
+  <section class="section section-testimonials" id="testimonios">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Lo que dicen nuestros clientes</span>
+        <h2 class="section-title">Testimonios</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="testimonial-carousel reveal">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote">"</div>
+            <p>Excelente servicio, muy profesionales y comprometidos. Nos ayudaron en todo el proceso de compra de nuestra propiedad con total transparencia y dedicación.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">CP</div>
+              <div>
+                <strong>Cecilia Peña</strong>
+                <span>Cliente</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote">"</div>
+            <p>Destacan por su profesionalismo y empatía. La asesoría jurídica fue impecable y nos permitió realizar nuestra transacción inmobiliaria con total seguridad y confianza.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">EV</div>
+              <div>
+                <strong>Erwin Gabriel Von Kunowski</strong>
+                <span>Cliente</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testimonial-quote">"</div>
+            <p>Muy recomendables. Su equipo nos brindó una atención personalizada y resolvió todas nuestras dudas legales de manera clara y oportuna. Una experiencia excelente.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">AR</div>
+              <div>
+                <strong>Alejandra Rubio Saavedra</strong>
+                <span>Cliente</span>
+              </div>
+            </div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn" aria-label="Previous">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-btn" id="nextBtn" aria-label="Next">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CONTACTO ═══════════════════ -->
+  <section class="section section-contact" id="contacto">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Hablemos</span>
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>¿Listo para dar el siguiente paso?</h3>
+          <p>Estamos aquí para ayudarte en tu próximo proyecto inmobiliario. Contáctanos y recibe asesoría personalizada.</p>
+
+          <div class="contact-cards">
+            <a href="https://wa.me/56964049206" target="_blank" class="contact-card glass-card">
+              <div class="contact-card-icon whatsapp">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>+56 9 6404 9206</span>
+              </div>
+            </a>
+
+            <a href="mailto:contacto@muca.cl" class="contact-card glass-card">
+              <div class="contact-card-icon email">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Email</strong>
+                <span>contacto@muca.cl</span>
+              </div>
+            </a>
+
+            <div class="contact-card glass-card">
+              <div class="contact-card-icon location">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Ubicación</strong>
+                <span>Santiago, Chile</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.instagram.com/mucapropiedades" target="_blank" aria-label="Instagram" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@Muca.propiedades" target="_blank" aria-label="YouTube" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61573389606258" target="_blank" aria-label="Facebook" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form glass-card reveal" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nombre completo</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Teléfono</label>
+              <input type="tel" id="phone" name="phone" placeholder="+56 9 1234 5678" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="5" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Enviar mensaje</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="https://muca.cl/7b1ebc998d7d2afca4ee.svg" alt="MUCA Logo" class="footer-logo" />
+          <p>Gestión Jurídica Inmobiliaria. Combinamos el corretaje de propiedades con asesoría jurídica experta.</p>
+        </div>
+        <div class="footer-links-group">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#top">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#servicios">Corretaje</a></li>
+            <li><a href="#servicios">Estudio de Títulos</a></li>
+            <li><a href="#servicios">Posesión Efectiva</a></li>
+            <li><a href="#servicios">Escrituras</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="https://wa.me/56964049206" target="_blank">+56 9 6404 9206</a></li>
+            <li><a href="mailto:contacto@muca.cl">contacto@muca.cl</a></li>
+            <li>Santiago, Chile</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MUCA Propiedades. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

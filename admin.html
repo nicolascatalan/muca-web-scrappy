@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUCA - Panel de Administración</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--navy-900); color: var(--white); font-family: var(--font-body); min-height: 100vh; display: flex; flex-direction: column; }
+    .admin-header { padding: 20px 40px; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(10,14,26,0.95); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+    .admin-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; width: 100%; flex: 1; }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; margin-bottom: 8px; color: var(--gray-200); font-family: var(--font-heading); }
+    .form-group input { width: 100%; padding: 14px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--white); font-size: 1rem; transition: border-color var(--transition-base); box-sizing: border-box; }
+    .form-group input:focus { outline: none; border-color: var(--gold-400); }
+    .preview-card { margin-top: 40px; display: none; max-width: 400px; border: 1px solid var(--gold-400); }
+    .preview-card.visible { display: flex; }
+    .prop-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+    .prop-table th, .prop-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .prop-table th { color: var(--gold-400); font-family: var(--font-heading); }
+    .action-badge { padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s; background: transparent; }
+    .action-badge:hover { background: rgba(255,255,255,0.1); }
+    .action-delete:hover { border-color: red; color: red; }
+  </style>
+</head>
+<body>
+
+  <header class="admin-header">
+    <div>
+      <h1 style="font-family:var(--font-heading);font-size:1.5rem;margin:0;"><span class="gold-text">MUCA</span> Admin</h1>
+    </div>
+    <a href="index.html" class="btn btn-outline" style="padding:8px 16px;">Volver al Sitio</a>
+  </header>
+
+  <div class="admin-container">
+
+    <!-- ── Sección scraper ── -->
+    <div class="glass-card card-padding" style="margin-bottom:40px;">
+      <p style="color:var(--gray-300);">Pega el link de la propiedad en Portal Inmobiliario / Mercado Libre. El sistema extraerá la imagen, precio y título automáticamente.</p>
+
+      <div style="display:flex;gap:10px;align-items:flex-end;margin-top:20px;">
+        <div class="form-group" style="flex:1;margin-bottom:0;">
+          <input type="text" id="mlUrl" placeholder="https://www.portalinmobiliario.com/MLC-...">
+        </div>
+        <button class="btn btn-primary" id="btnScrape">Automatizar Extracción</button>
+      </div>
+
+      <p id="scrapeStatus" style="color:var(--gold-400);margin-top:15px;display:none;">Extrayendo información, por favor espera (hasta 15s)...</p>
+
+      <!-- Preview card -->
+      <div class="prop-card glass-card preview-card" id="previewCard" style="margin-top:30px;margin-left:auto;margin-right:auto;">
+        <div class="prop-img">
+          <img class="prop-img-main" id="previewImg" src="" alt="Vista previa">
+          <div class="prop-badge">En venta</div>
+        </div>
+        <div class="prop-body">
+          <h4 id="previewTitle">Título de la propiedad</h4>
+          <div class="prop-price" id="previewPrice">UF 0</div>
+          <div class="prop-specs" id="previewSpecs">
+            <span id="pBeds"></span>
+            <span id="pBaths"></span>
+            <span id="pSize"></span>
+          </div>
+        </div>
+        <div style="padding:0 20px 20px;">
+          <button class="btn btn-primary" id="btnSaveToDB" style="width:100%;">Guardar en Catálogo Real</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tabla catálogo ── -->
+    <div>
+      <h2 style="color:var(--white);">Catálogo Actual (<span id="propCount">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table class="prop-table">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Título</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /admin-container -->
+
+  <script>
+  /* ═══════════════════════════════════════════════════════
+     SUPABASE — acceso directo por REST API (sin CDN JS)
+  ═══════════════════════════════════════════════════════ */
+  const SB_URL = 'https://hnekqoogzixpsdbevofq.supabase.co';
+  const SB_KEY = 'sb_publishable_l5w92FPD1x-KrQYV-q1B9g_XQWHwh-b';
+
+  function sbH() {
+    return {
+      'apikey': SB_KEY,
+      'Authorization': 'Bearer ' + SB_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation'
+    };
+  }
+
+  async function sbGet() {
+    const r = await fetch(SB_URL + '/rest/v1/propiedades?order=created_at.desc', { headers: sbH() });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.message || JSON.stringify(d));
+    return d;
+  }
+
+  async function sbInsert(row) {
+    const r = await fetch(SB_URL + '/rest/v1/propiedades', {
+      method: 'POST', headers: sbH(), body: JSON.stringify(row)
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.message || JSON.stringify(d));
+    return d;
+  }
+
+  async function sbPatch(id, row) {
+    const r = await fetch(SB_URL + '/rest/v1/propiedades?id=eq.' + id, {
+      method: 'PATCH', headers: sbH(), body: JSON.stringify(row)
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.message || JSON.stringify(d));
+    return d;
+  }
+
+  async function sbDelete(id) {
+    const r = await fetch(SB_URL + '/rest/v1/propiedades?id=eq.' + id, {
+      method: 'DELETE', headers: sbH()
+    });
+    if (!r.ok) { const d = await r.json(); throw new Error(d.message || JSON.stringify(d)); }
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     CATÁLOGO — cargar tabla
+  ═══════════════════════════════════════════════════════ */
+  async function loadProperties() {
+    try {
+      const data = await sbGet();
+      document.getElementById('propCount').innerText = data.length;
+      const tbody = document.getElementById('catalogTableBody');
+      tbody.innerHTML = '';
+      data.forEach(p => {
+        const sold = p.status === 'vendida';
+        tbody.innerHTML += `
+          <tr>
+            <td><img src="${p.image_url || ''}" style="width:60px;height:40px;object-fit:cover;border-radius:4px;"></td>
+            <td style="color:var(--white);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${p.title}">${p.title}</td>
+            <td style="color:var(--gold-400);font-weight:bold;">${p.price}</td>
+            <td>
+              <span style="background:${sold ? 'rgba(255,255,255,0.1)' : 'var(--gold-400)'};color:${sold ? '#aaa' : '#0a0e1a'};padding:4px 8px;border-radius:4px;font-size:.8rem;font-weight:bold;">
+                ${sold ? 'VENDIDA' : 'ACTIVA'}
+              </span>
+            </td>
+            <td style="display:flex;gap:8px;align-items:center;">
+              ${!sold ? `<button class="action-badge" onclick="markSold('${p.id}')" style="color:var(--white);">Marcar Vendida</button>` : ''}
+              <button class="action-badge action-delete" onclick="delProp('${p.id}')">Eliminar</button>
+            </td>
+          </tr>`;
+      });
+    } catch(e) {
+      console.error('loadProperties error:', e);
+      document.getElementById('catalogTableBody').innerHTML =
+        '<tr><td colspan="5" style="color:red;text-align:center;">Error cargando datos: ' + e.message + '</td></tr>';
+    }
+  }
+
+  window.markSold = async function(id) {
+    if (!confirm('¿Marcar como vendida?')) return;
+    try { await sbPatch(id, { status: 'vendida' }); loadProperties(); }
+    catch(e) { alert('Error: ' + e.message); }
+  };
+
+  window.delProp = async function(id) {
+    if (!confirm('¿Eliminar permanentemente?')) return;
+    try { await sbDelete(id); loadProperties(); }
+    catch(e) { alert('Error: ' + e.message); }
+  };
+
+  /* ═══════════════════════════════════════════════════════
+     SCRAPER — extraer propiedad
+  ═══════════════════════════════════════════════════════ */
+  document.getElementById('btnScrape').addEventListener('click', async function() {
+    const url = document.getElementById('mlUrl').value.trim();
+    if (!url) return alert('Ingresa un link válido');
+
+    this.disabled = true;
+    document.getElementById('scrapeStatus').style.display = 'block';
+    document.getElementById('previewCard').classList.remove('visible');
+
+    try {
+      const r = await fetch('http://localhost:3001/api/scrape', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      });
+      if (!r.ok) { const e = await r.json(); throw new Error(e.error || 'Fallo'); }
+      const d = await r.json();
+
+      window._preview = {
+        title: d.title,
+        price: d.currency + ' ' + d.price,
+        type: 'departamento',
+        imageUrl: d.imageUrl,
+        beds: d.beds || '',
+        baths: d.baths || '',
+        size: d.size || '',
+        link: d.url
+      };
+
+      document.getElementById('previewImg').src = d.imageUrl || '';
+      document.getElementById('previewTitle').innerText = d.title;
+      document.getElementById('previewPrice').innerText = d.currency + ' ' + d.price;
+      document.getElementById('pBeds').innerText = d.beds || '';
+      document.getElementById('pBaths').innerText = d.baths || '';
+      document.getElementById('pSize').innerText = d.size || '';
+      document.getElementById('previewCard').classList.add('visible');
+    } catch(e) {
+      alert('Error al extraer: ' + e.message);
+    } finally {
+      this.disabled = false;
+      document.getElementById('scrapeStatus').style.display = 'none';
+    }
+  });
+
+  /* ═══════════════════════════════════════════════════════
+     GUARDAR — insertar en Supabase
+  ═══════════════════════════════════════════════════════ */
+  document.getElementById('btnSaveToDB').addEventListener('click', async function() {
+    const p = window._preview;
+    if (!p) return alert('No hay datos. Extrae primero.');
+
+    this.disabled = true;
+    try {
+      await sbInsert({
+        title: p.title,
+        price: p.price,
+        type: p.type,
+        image_url: p.imageUrl,
+        beds: p.beds,
+        baths: p.baths,
+        size: p.size,
+        link: p.link,
+        status: 'activa'
+      });
+      alert('¡Propiedad guardada!');
+      document.getElementById('mlUrl').value = '';
+      document.getElementById('previewCard').classList.remove('visible');
+      window._preview = null;
+      loadProperties();
+    } catch(e) {
+      alert('Error al guardar: ' + e.message);
+    } finally {
+      this.disabled = false;
+    }
+  });
+
+  /* ══ Carga inicial ══ */
+  loadProperties();
+  </script>
+
+</body>
+</html>
